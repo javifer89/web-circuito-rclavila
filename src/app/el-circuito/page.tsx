@@ -8,6 +8,7 @@ import { ButtonLink, ArrowRight } from "@/components/ui/button";
 import { specs, facilities, classes } from "@/content/circuito";
 import { site } from "@/content/site";
 import vistaAerea from "@/assets/vista aerea circuito.jpeg";
+import normasCircuito from "@/assets/normas circuito.jpg";
 
 export const ensureStatic = "navigation";
 
@@ -123,6 +124,45 @@ export default function ElCircuitoPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted">{item.note}</p>
             </article>
           ))}
+        </div>
+      </Section>
+
+      <Section className="border-t border-line bg-surface/60">
+        <div className="relative">
+          <Image
+            src={normasCircuito}
+            alt="Normas del circuito RC La Vila"
+            placeholder="blur"
+            sizes="(min-width: 1024px) 800px, 100vw"
+            className="w-full h-64 object-cover object-center rounded-t-md"
+          />
+          <div className="absolute inset-0 p-6 flex flex-col items-start justify-end gap-2">
+            <h2 className="display-md text-2xl text-dust font-bold">Normas del circuito</h2>
+            <p className="text-sm text-muted leading-relaxed">
+              Reglas esenciales para la operación segura y ordenada de la pista.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article key="norma1" className="bg-asphalt p-6 rounded-bl-md">
+            <h3 className="display-md text-lg text-dust">Uso seguro</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Equipo de seguridad obligatorio. El circuito no se responsabiliza de accidentes por uso indebido.
+            </p>
+          </article>
+          <article key="norma2" className="bg-asphalt p-6 rounded-bl-md">
+            <h3 className="display-md text-lg text-dust">Horarios</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Pista abierta de 9:00 a 19:00. Acceso fuera de horario requiere autorización del club.
+            </p>
+          </article>
+          <article key="norma3" className="bg-asphalt p-6 rounded-bl-md">
+            <h3 className="display-md text-lg text-dust">Vehículos</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Inspección técnica previa obligatoria. Modificaciones no autorizadas prohibidas.
+            </p>
+          </article>
         </div>
       </Section>
 
