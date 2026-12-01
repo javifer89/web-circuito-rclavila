@@ -5,10 +5,12 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Section } from "@/components/layout/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ButtonLink, ArrowRight } from "@/components/ui/button";
+import { useEffect } from "react";
 import { specs, facilities, classes } from "@/content/circuito";
 import { site } from "@/content/site";
 import vistaAerea from "@/assets/vista aerea circuito.jpeg";
 import normasCircuito from "@/assets/normas circuito.jpg";
+import mediumZoom from "medium-zoom";
 
 export const ensureStatic = "navigation";
 
@@ -129,13 +131,22 @@ export default function ElCircuitoPage() {
 
       <Section className="border-t border-line bg-surface/60">
         <div className="relative">
-          <Image
-            src={normasCircuito}
-            alt="Normas del circuito RC La Vila"
-            placeholder="blur"
-            sizes="(min-width: 1024px) 800px, 100vw"
-            className="w-full h-64 object-cover object-center rounded-t-md"
-          />
+          {/* Miniatura clickeable con lightbox */}
+          <a
+            className="group rounded-t-md overflow-hidden cursor-pointer"
+            data-lightbox="normas-circuito"
+            data-title="Normas del circuito RC La Vila"
+          >
+            <Image
+              src={normasCircuito}
+              alt="Miniatura de normas del circuito RC La Vila"
+              placeholder="blur"
+              sizes="(min-width: 1024px) 800px, 100vw"
+              className="w-full h-64 object-cover object-center transition-transform duration-300 group-hover:scale-105"
+            />
+          </a>
+
+          {/* Overlay con título cuando está hover */}
           <div className="absolute inset-0 p-6 flex flex-col items-start justify-end gap-2">
             <h2 className="display-md text-2xl text-dust font-bold">Normas del circuito</h2>
             <p className="text-sm text-muted leading-relaxed">
@@ -210,9 +221,21 @@ export default function ElCircuitoPage() {
             >
               Ver tarifas
             </Link>
+          <h2 className="display-lg text-3xl text-dust sm:text-4xl">¿Vienes a verla antes de decidirte?</h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+              Puedes visitar la instalación en horario de apertura. Escríbenos y te decimos el mejor
+              momento para que haya gente en pista.
+            </p>
           </div>
         </div>
       </Section>
     </>
   );
+  // Initialize medium-zoom for lightbox
+useEffect(() => {
+  const zoom = mediumZoom(".group[data-lightbox='normas-circuito']", {
+    background: "rgba(0, 0, 0, 0.8)",
+    scrollOffset: 0,
+  })
+}, []);
 }
