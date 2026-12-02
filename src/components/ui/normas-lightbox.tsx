@@ -21,8 +21,8 @@ export function NormasLightbox({ src, alt }: NormasLightboxProps) {
     if (!image) return;
 
     const zoom = mediumZoom(image, {
-      background: "rgba(0, 0, 0, 0.85)",
-      margin: 24,
+      background: "rgba(0, 0, 0, 0.92)",
+      margin: 4,
       scrollOffset: 0,
     });
 
