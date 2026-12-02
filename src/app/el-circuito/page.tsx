@@ -129,11 +129,14 @@ export default function ElCircuitoPage() {
       </Section>
 
       <Section className="border-t border-line bg-surface/60">
+        <SectionHeading
+          eyebrow="Normas"
+          title="Normas del circuito"
+          description="Reglas esenciales para la operación segura y ordenada de la pista. Toca la imagen para verla a tamaño completo."
+        />
         <NormasLightbox
           src={normasCircuito}
           alt="Normas del circuito RC La Vila"
-          title="Normas del circuito"
-          description="Reglas esenciales para la operación segura y ordenada de la pista."
         />
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

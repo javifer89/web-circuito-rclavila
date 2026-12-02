@@ -7,21 +7,13 @@ import mediumZoom from "medium-zoom";
 type NormasLightboxProps = {
   src: StaticImageData;
   alt: string;
-  title: string;
-  description: string;
 };
 
 /**
- * Thumbnail image that expands to full size as a lightbox when clicked.
- * medium-zoom attaches to the underlying <img>, so the overlay text must be
- * pointer-events-none to let clicks reach the image.
+ * Portrait document shown as a thumbnail at its natural aspect ratio (the whole
+ * image, no cropping). Clicking it opens medium-zoom at full size.
  */
-export function NormasLightbox({
-  src,
-  alt,
-  title,
-  description,
-}: NormasLightboxProps) {
+export function NormasLightbox({ src, alt }: NormasLightboxProps) {
   const imageRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -40,20 +32,18 @@ export function NormasLightbox({
   }, []);
 
   return (
-    <div className="relative overflow-hidden rounded-t-md">
+    <figure className="mx-auto mt-10 max-w-sm">
       <Image
         ref={imageRef}
         src={src}
         alt={alt}
         placeholder="blur"
-        sizes="(min-width: 1024px) 800px, 100vw"
-        className="h-64 w-full cursor-zoom-in object-cover object-center transition-transform duration-300 hover:scale-105"
+        sizes="(min-width: 640px) 384px, 100vw"
+        className="h-auto w-full cursor-zoom-in rounded-md border border-line object-contain transition-transform duration-300 hover:scale-[1.02]"
       />
-      {/* pointer-events-none so the click passes through to the image for the lightbox */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-start justify-end gap-2 bg-gradient-to-t from-black/60 to-transparent p-6">
-        <h2 className="display-md text-2xl font-bold text-dust">{title}</h2>
-        <p className="text-sm leading-relaxed text-muted">{description}</p>
-      </div>
-    </div>
+      <figcaption className="mt-3 text-center text-[11px] uppercase tracking-[0.14em] text-muted">
+        Toca la imagen para ampliarla
+      </figcaption>
+    </figure>
   );
 }
