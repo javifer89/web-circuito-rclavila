@@ -1,5 +1,6 @@
 /**
- * Track data. TODO(contenido): confirmar medidas y equipamiento real.
+ * Track data confirmed with the club: parcela 5.400 m², pista 1.250 m²,
+ * cronometraje LAPMONITOR, sin iluminación artificial.
  */
 
 export const specs = [
@@ -10,7 +11,7 @@ export const specs = [
   { label: "Categorías", value: "Buggy, truggy, short course y e-buggy" },
   { label: "Ancho mínimo de pista", value: "3,5 m" },
   { label: "Voltaje de boxes", value: "220 V en cada mesa" },
-  { label: "Cronometraje", value: "AMB / MyLaps" },
+  { label: "Cronometraje", value: "LAPMONITOR" },
 ];
 
 export const facilities = [
@@ -33,11 +34,6 @@ export const facilities = [
     title: "Limpieza y carburación",
     description:
       "Zona de lavado con agua y mesa de carburación previstas, todavía pendientes de instalar. No dispone de compresor de aire.",
-  },
-  {
-    title: "Iluminación",
-    description:
-      "Torres de luz sobre pista y boxes para poder entrenar con luz artificial.",
   },
   {
     title: "Acceso y servicios",

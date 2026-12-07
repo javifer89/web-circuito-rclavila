@@ -1,7 +1,7 @@
 // TODO(contenido): completar la historia real del club y los nombres de la junta.
 export const history = [
   "RC La Vila nace de un grupo de pilotos de la comarca que llevaba años rodando en solares y descampados prestados. La falta de un sitio fijo donde entrenar entre semana y organizar carreras con garantías fue el motivo de buscar una parcela propia.",
-  "El circuito se construyó por fases: primero el trazado y el riego, después los boxes y el podio, y más tarde la iluminación y el cronometraje. Cada una de esas fases se pagó con cuotas de socios y con trabajo de fin de semana.",
+  "El circuito se construyó por fases: primero el trazado y el riego, después los boxes y el podio, y más tarde el cronometraje. Cada una de esas fases se pagó con cuotas de socios y con trabajo de fin de semana.",
   "Hoy el club reúne a pilotos de toda la Marina Baixa y organiza un campeonato social anual, además de acoger entrenamientos abiertos y jornadas de iniciación para quienes quieren probar el radiocontrol por primera vez.",
 ];
 
@@ -47,6 +47,6 @@ export const values = [
   {
     title: "Cantera",
     description:
-      "Jornadas de iniciación y tarifa juvenil para que el hobby no se cierre a un solo perfil de piloto.",
+      "Jornadas de iniciación y pago por día para que el hobby no se cierre a un solo perfil de piloto.",
   },
 ];

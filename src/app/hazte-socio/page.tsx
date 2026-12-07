@@ -12,7 +12,7 @@ export const ensureStatic = "navigation";
 export const metadata: Metadata = {
   title: "Hazte socio",
   description:
-    "Solicita el alta como socio del circuito RC La Vila. Acceso libre a la pista, cuota mensual desde 15 € y participación en el campeonato social.",
+    "Solicita el alta como socio del circuito RC La Vila. Acceso libre a la pista, cuota de 60 € al semestre o 120 € al año y participación en el campeonato social.",
   openGraph: {
     title: "Hazte socio del RC La Vila",
     description:
@@ -39,7 +39,7 @@ const benefits = [
   },
   {
     title: "Entrenamiento libre",
-    description: "Pista disponible todos los días, también entre semana y con luz artificial.",
+    description: "Pista disponible todos los días, también entre semana, en horario diurno.",
   },
   {
     title: "Pruebas del club",
@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: "¿Puedo asociar a un menor?",
-    a: "Sí, con la autorización de un tutor legal. Los menores tienen cuota juvenil reducida.",
+    a: "Sí, con la autorización de un tutor legal. La cuota es la misma que la de un socio adulto.",
   },
 ];
 

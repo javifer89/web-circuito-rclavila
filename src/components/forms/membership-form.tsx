@@ -29,7 +29,7 @@ const initialValues: FormValues = {
   phone: "",
   birthDate: "",
   category: "Buggy 1/8",
-  modality: "Cuota mensual",
+  modality: "Cuota anual",
   payment: "Transferencia",
   notes: "",
   consent: false,
@@ -209,9 +209,9 @@ export function MembershipForm({
             onChange={(event) => update("modality", event.target.value)}
             className={inputClass}
           >
-            <option value="Cuota mensual">Cuota mensual</option>
-            <option value="Cuota trimestral">Cuota trimestral</option>
-            <option value="Cuota juvenil">Cuota juvenil</option>
+            <option value="Cuota semestral">Cuota semestral — 60 €</option>
+            <option value="Cuota anual">Cuota anual — 120 €</option>
+            <option value="Pago por día">Pago por día — 10 €</option>
           </select>
         </Field>
 

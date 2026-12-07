@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Faq } from "@/components/ui/faq";
 import { ButtonLink, ArrowRight } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
-import { plans, dayPass, included, notIncluded } from "@/content/tarifas";
+import { plans, included, notIncluded } from "@/content/tarifas";
 import { site } from "@/content/site";
 import { ogImages } from "@/content/og-images";
 import { cn } from "@/lib/cn";
@@ -15,12 +15,12 @@ export const ensureStatic = "navigation";
 export const metadata: Metadata = {
   title: ["Tarifas RC La Vila", "Cuotas de socio"].join(" · "),
   description:
-    "Cuotas de socio del circuito RC La Vila: mensual, trimestral y juvenil. Incluye acceso libre a la pista y boxes. Sin permanencia obligatoria ni letra pequeña.",
+    "Cuotas del circuito RC La Vila: pago por día (10 €), semestre (60 €) y año (120 €). Incluye acceso a pista y boxes. Sin permanencia obligatoria ni letra pequeña.",
   keywords: ["circuito", "rc", "villajoyosa", "cuotas", "socio", "precio", "day pass"],
   openGraph: {
     title: "Tarifas RC La Vila - Cuotas de socio",
     description:
-      "Cuotas de socio del circuito RC La Vila: mensual, trimestral y juvenil. Acceso a pista y boxes. Sin permanencia obligatoria.",
+      "Cuotas del circuito RC La Vila: día 10 €, semestre 60 € y año 120 €. Acceso a pista y boxes. Sin permanencia obligatoria.",
     url: `${site.url}/tarifas`,
     siteName: site.name,
     images: [ogImages.tarifas],
@@ -126,19 +126,6 @@ export default function TarifasPage() {
               </ButtonLink>
             </article>
           ))}
-        </div>
-
-        <div className="mt-6 flex flex-col gap-5 border border-lime/25 bg-lime/[0.04] p-7 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h2 className="display-md text-xl text-dust">{dayPass.title}</h2>
-              <span className="border border-lime/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-lime">
-                {dayPass.status}
-              </span>
-            </div>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{dayPass.description}</p>
-          </div>
-          <p className="display-xl shrink-0 text-4xl text-lime">{dayPass.price}</p>
         </div>
       </Section>
 

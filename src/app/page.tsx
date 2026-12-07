@@ -14,7 +14,7 @@ import vistaAerea from "@/assets/vista aerea circuito.jpeg";
 export const ensureStatic = "navigation";
 
 const heroStats = [
-  { value: "3000 m² parcela", label: "superficie" },
+  { value: "5400 m² parcela", label: "superficie" },
   { value: "3 escalas", label: "escalas" },
   { value: "llave propia", label: "acceso" },
   { value: "LAPMONITOR", label: "cronometraje" },
@@ -274,8 +274,8 @@ export default function HomePage() {
               Solo falta tu coche.
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-asphalt/80">
-              Cuota mensual desde 10 €, semestral 60 € o anual 120 €. Acceso con llave propia
-              para socios; usuarios externos por día, previo contacto con el club.
+              10 € por día, 60 € al semestre o 120 € al año. Acceso con llave propia para socios;
+              usuarios externos por día, previo contacto con el club.
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">

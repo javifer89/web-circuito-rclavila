@@ -1,62 +1,53 @@
 /**
- * Pricing. TODO(contenido): confirmar importes y condiciones con la junta.
+ * Pricing confirmed with the club: 10 € per day, 60 € per semester, 120 € per year.
  */
 
 export const plans = [
   {
-    name: "Socio adulto",
-    price: "25 €",
-    period: "al mes",
-    highlight: true,
-    description: "Acceso libre a la pista todos los días del año, de apertura a cierre.",
+    name: "Pago por día",
+    price: "10 €",
+    period: "al día",
+    highlight: false,
+    description:
+      "Acceso de un día a la pista y boxes para visitantes, previo contacto con el club.",
     features: [
-      "Acceso con llave propia 7 días a la semana",
+      "Acceso a pista y boxes durante el horario de apertura",
+      "Sin alta ni permanencia como socio",
+      "Ideal para probar el circuito",
+      "Requiere contactar con el club antes de venir",
+    ],
+  },
+  {
+    name: "Socio semestral",
+    price: "60 €",
+    period: "al semestre",
+    highlight: false,
+    description: "Seis meses de acceso libre a la pista con llave propia.",
+    features: [
+      "Acceso con llave propia durante seis meses",
       "Entrenamiento libre sin reserva",
-      "Participación en pruebas sociales del club",
-      "Cuota de inscripción: 30 € (una vez)",
+      "Participación en las pruebas sociales del club",
     ],
   },
   {
-    name: "Socio juvenil",
-    price: "15 €",
-    period: "al mes",
-    highlight: false,
-    description: "Para socios menores de 18 años, con la misma pista y el mismo acceso.",
+    name: "Socio anual",
+    price: "120 €",
+    period: "al año",
+    highlight: true,
+    description: "Doce meses de acceso libre con llave propia, la opción más económica.",
     features: [
-      "Acceso completo en horario de apertura",
-      "Tarifa reducida en escuelas y cursillos",
-      "Cuota de inscripción: 20 € (una vez)",
-      "Requiere autorización de un tutor legal",
-    ],
-  },
-  {
-    name: "Cuota trimestral",
-    price: "65 €",
-    period: "al trimestre",
-    highlight: false,
-    description: "Mismas ventajas que la cuota mensual, con un descuento por pago anticipado.",
-    features: [
-      "Acceso libre durante tres meses naturales",
-      "Ahorro de 10 € frente al pago mensual",
-      "Renovación automática si se domicilia",
-      "Cuota de inscripción: 30 € (una vez)",
+      "Acceso con llave propia todo el año",
+      "Entrenamiento libre sin reserva",
+      "Participación en las pruebas sociales del club",
+      "Mejor precio por mes",
     ],
   },
 ] as const;
-
-export const dayPass = {
-  price: "10 €",
-  title: "Día completo",
-  status: "Próximamente",
-  description:
-    "Acceso de un día para visitantes, disponible cuando finalice el cerramiento perimetral. Incluye pista y boxes. No dispone de compresor de aire ni zona de carga de baterías. No incluye material ni coche.",
-};
 
 export const included = [
   "Uso de pista y boxes durante todo el horario",
   "Cronometraje en las pruebas organizadas",
   "Acceso al calendario de eventos del club",
-  "Sin compresor de aire ni zona de carga de baterías",
 ];
 
 export const notIncluded = [
@@ -64,4 +55,5 @@ export const notIncluded = [
   "Transpondedor personal (se puede alquilar en pista)",
   "Seguro de responsabilidad civil deportiva",
   "Licencia federativa anual",
+  "Compresor de aire y zona de carga de baterías",
 ];

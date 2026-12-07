@@ -17,12 +17,12 @@ export const ensureStatic = "navigation";
 export const metadata: Metadata = {
   title: ["El circuito RC La Vila", "Ficha técnica"].join(" · "),
   description:
-    "Ficha técnica del circuito de radiocontrol RC La Vila en Villajoyosa (Alicante): superficie, firme, categorías, boxes cubiertos, iluminación y cronometraje. Consulta las especificaciones completas y contacta con el club.",
+    "Ficha técnica del circuito de radiocontrol RC La Vila en Villajoyosa (Alicante): superficie, firme, categorías, boxes cubiertos y cronometraje LAPMONITOR. Consulta las especificaciones completas y contacta con el club.",
   keywords: ["circuito", "radiocontrol", "rc", "villajoyosa", "pilotaje", "pista"],
   openGraph: {
     title: "El circuito RC La Vila - Ficha técnica",
     description:
-      "Ficha técnica del circuito de radiocontrol RC La Vila en Villajoyosa (Alicante): superficie, firme, categorías, boxes cubiertos, iluminación y cronometraje.",
+      "Ficha técnica del circuito de radiocontrol RC La Vila en Villajoyosa (Alicante): superficie, firme, categorías, boxes cubiertos y cronometraje LAPMONITOR.",
     url: `${site.url}/el-circuito`,
     siteName: site.name,
     images: [ogImages.circuito],
