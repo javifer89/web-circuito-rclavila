@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Faq } from "@/components/ui/faq";
 import { MembershipForm } from "@/components/forms/membership-form";
 import { site, whatsappUrl } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 
 export const ensureStatic = "navigation";
 
@@ -12,6 +13,21 @@ export const metadata: Metadata = {
   title: "Hazte socio",
   description:
     "Solicita el alta como socio del circuito RC La Vila. Acceso libre a la pista, cuota mensual desde 15 € y participación en el campeonato social.",
+  openGraph: {
+    title: "Hazte socio del RC La Vila",
+    description:
+      "Acceso libre a la pista, entrenamiento sin reserva y participación en el campeonato social.",
+    url: `${site.url}/hazte-socio`,
+    siteName: site.name,
+    images: [ogImages.socios],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hazte socio del RC La Vila",
+    description: "Acceso libre a la pista y participación en el campeonato social.",
+    images: [ogImages.socios.url],
+  },
   alternates: { canonical: "/hazte-socio" },
 };
 

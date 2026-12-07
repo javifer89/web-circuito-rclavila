@@ -54,9 +54,9 @@ export const dayPass = {
 
 export const included = [
   "Uso de pista y boxes durante todo el horario",
-  "Zona de lavado. No dispone de compresor de aire",
   "Cronometraje en las pruebas organizadas",
   "Acceso al calendario de eventos del club",
+  "Sin compresor de aire ni zona de carga de baterías",
 ];
 
 export const notIncluded = [

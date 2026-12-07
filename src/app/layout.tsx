@@ -5,7 +5,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { WorksNotice } from "@/components/layout/works-notice";
 import { WhatsappFloat } from "@/components/layout/whatsapp-float";
 import { JsonLd } from "@/components/json-ld";
-import { site } from "@/content/site";
+import { site, geo } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 import "./globals.css";
 
 const barlow = Barlow_Condensed({
@@ -45,11 +46,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} · Circuito de radiocontrol en Villajoyosa`,
     description: site.description,
+    images: [ogImages.home],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} · Circuito de radiocontrol en Villajoyosa`,
     description: site.description,
+    images: [ogImages.home.url],
   },
   alternates: {
     canonical: "/",
@@ -70,6 +73,8 @@ const organisationSchema = {
   url: site.url,
   email: site.contact.email,
   telephone: site.contact.phone,
+  image: new URL(ogImages.home.url, site.url).href,
+  logo: new URL(ogImages.logo.url, site.url).href,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
@@ -78,8 +83,18 @@ const organisationSchema = {
     addressRegion: site.address.region,
     addressCountry: "ES",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: geo.latitude,
+    longitude: geo.longitude,
+  },
   areaServed: site.address.province,
-  sameAs: [site.contact.instagram, site.contact.facebook].filter(Boolean),
+  sameAs: [
+    site.contact.instagram,
+    site.contact.facebook,
+    site.contact.tiktok,
+    site.contact.youtube,
+  ].filter(Boolean),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

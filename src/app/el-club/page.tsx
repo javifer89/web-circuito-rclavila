@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { history, board, documents, values } from "@/content/el-club";
 import { site } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 import fotoSocios from "@/assets/foto sudaderas nuevas.jpeg";
 
 export const ensureStatic = "navigation";
@@ -19,16 +20,9 @@ export const metadata: Metadata = {
     title: "El club RC La Vila - Historia y junta directiva",
     description:
       "Historia, junta directiva y normativa del club RC La Vila, circuito de radiocontrol de Villajoyosa.",
-    url: "https://www.rclavila.com/el-club",
+    url: `${site.url}/el-club`,
     siteName: site.name,
-    images: [
-      {
-        url: "https://www.rclavila.com/socios",
-        width: 1200,
-        height: 630,
-        alt: "Socios del RC La Vila",
-      },
-    ],
+    images: [ogImages.club],
     type: "website",
   },
   twitter: {
@@ -36,8 +30,7 @@ export const metadata: Metadata = {
     title: "El club RC La Vila - Historia y junta directiva",
     description:
       "Historia y junta directiva del circuito RC La Vila en Villajoyosa.",
-    images: ["https://www.rclavila.com/socios"],
-    site: "@rclavila",
+    images: [ogImages.club.url],
   },
   alternates: { canonical: "/el-club" },
 };
@@ -144,6 +137,10 @@ export default function ElClubPage() {
               </a>
               .
             </p>
+
+            <ButtonLink href="/el-circuito#normas" variant="outline" className="mt-6">
+              Ver normas del circuito
+            </ButtonLink>
           </div>
         </div>
       </Section>

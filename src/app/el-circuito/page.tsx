@@ -8,6 +8,7 @@ import { ButtonLink, ArrowRight } from "@/components/ui/button";
 import { NormasLightbox } from "@/components/ui/normas-lightbox";
 import { specs, facilities, classes } from "@/content/circuito";
 import { site } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 import vistaAerea from "@/assets/vista aerea circuito.jpeg";
 import normasCircuito from "@/assets/normas circuito.jpg";
 
@@ -22,16 +23,9 @@ export const metadata: Metadata = {
     title: "El circuito RC La Vila - Ficha técnica",
     description:
       "Ficha técnica del circuito de radiocontrol RC La Vila en Villajoyosa (Alicante): superficie, firme, categorías, boxes cubiertos, iluminación y cronometraje.",
-    url: "https://www.rclavila.com/el-circuito",
+    url: `${site.url}/el-circuito`,
     siteName: site.name,
-    images: [
-      {
-        url: "https://www.rclavila.com/vista-aerea",
-        width: 1200,
-        height: 630,
-        alt: "Vista aérea del circuito RC La Vila",
-      },
-    ],
+    images: [ogImages.circuito],
     type: "website",
   },
   twitter: {
@@ -39,8 +33,7 @@ export const metadata: Metadata = {
     title: "El circuito RC La Vila - Ficha técnica",
     description:
       "Ficha técnica del circuito de radiocontrol RC La Vila en Villajoyosa (Alicante).",
-    images: ["https://www.rclavila.com/vista-aerea"],
-    site: "@rclavila",
+    images: [ogImages.circuito.url],
   },
   alternates: { canonical: "/el-circuito" },
 };
@@ -128,7 +121,7 @@ export default function ElCircuitoPage() {
         </div>
       </Section>
 
-      <Section className="border-t border-line bg-surface/60">
+      <Section id="normas" className="border-t border-line bg-surface/60 scroll-mt-24">
         <SectionHeading
           eyebrow="Normas"
           title="Normas del circuito"

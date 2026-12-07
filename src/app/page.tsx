@@ -4,7 +4,7 @@ import { ButtonLink, ArrowRight } from "@/components/ui/button";
 import { Container, Section } from "@/components/layout/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
-import { site, whatsappUrl } from "@/content/site";
+import { whatsappUrl, mapsEmbedUrl } from "@/content/site";
 import { classes } from "@/content/circuito";
 import { upcomingEvents, eventDayMonth, eventTypes } from "@/content/eventos";
 import { posts, formatPostDate } from "@/content/noticias";
@@ -100,9 +100,9 @@ export default function HomePage() {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted">
               Trazado de tierra tratada y regada a diario, con ancho suficiente para adelantar de
-              verdad. Boxes cubiertos con corriente en cada mesa, podio sobre el pit lane (contener
-              de barco en proceso de adecuación con escaleras y barandillas) y zona de
-              lavado con agua. No dispone de compresor de aire.
+              verdad. Boxes cubiertos con corriente en cada mesa y podio sobre el pit lane (contenedor
+              de barco en proceso de adecuación con escaleras y barandillas). La zona de lavado con
+              agua y el compresor todavía no están disponibles.
             </p>
             <ul className="mt-8 space-y-3">
               {[
@@ -118,7 +118,8 @@ export default function HomePage() {
               ))}
             </ul>
             <p className="mt-4 text-sm text-muted">
-              Vallado perimetral prácticamente acabado. Acceso al circuito gestionado poniéndose en contacto con el club. Mesas de boxes aumentadas y zona de sombra prevista.
+              Vallado perimetral finalizado. Acceso al circuito gestionado contactando con el club.
+              Boxes y podio en proceso de adecuación; zona de sombra prevista.
             </p>
             <ButtonLink href="/el-circuito" variant="ghost" className="mt-8 px-0">
               Ficha técnica completa <ArrowRight />
@@ -341,12 +342,13 @@ export default function HomePage() {
             </div>
 
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d322.85825396956795!2d-0.18863109984290002!3d38.52485821506854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2ses!4v1794780048269!5m2!1ses!2ses"
+              src={mapsEmbedUrl}
               width="100%"
               height="450"
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
               title="Ubicación del circuito RC La Vila en Villajoyosa"
             />
           </div>

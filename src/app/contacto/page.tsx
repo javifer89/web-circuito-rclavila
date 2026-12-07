@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
 import { Section } from "@/components/layout/container";
 import { Faq } from "@/components/ui/faq";
-import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { ContactForm } from "@/components/forms/contact-form";
-import { site, whatsappUrl, mapsUrl } from "@/content/site";
+import { JsonLd } from "@/components/json-ld";
+import { site, whatsappUrl, mapsUrl, mapsEmbedUrl } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 
 export const ensureStatic = "navigation";
 
@@ -12,6 +13,21 @@ export const metadata: Metadata = {
   title: "Contacto",
   description:
     "Contacta con el circuito de radiocontrol RC La Vila en Villajoyosa: teléfono, email, WhatsApp, horario y ubicación.",
+  openGraph: {
+    title: "Contacto RC La Vila",
+    description:
+      "Teléfono, email, WhatsApp, horario y ubicación del circuito de radiocontrol RC La Vila en Villajoyosa.",
+    url: `${site.url}/contacto`,
+    siteName: site.name,
+    images: [ogImages.contacto],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contacto RC La Vila",
+    description: "Teléfono, email, WhatsApp, horario y ubicación del circuito RC La Vila.",
+    images: [ogImages.contacto.url],
+  },
   alternates: { canonical: "/contacto" },
 };
 
@@ -37,6 +53,17 @@ const faqs = [
 export default function ContactoPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }}
+      />
       <PageHeader
         eyebrow="Contacto"
         title="Hablamos"
@@ -107,8 +134,9 @@ export default function ContactoPage() {
             height="400"
             style={{ border: "none" }}
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            src={`https://www.google.com/maps/embed?query=${encodeURIComponent(site.address.street)}`}
+            referrerPolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+            src={mapsEmbedUrl}
             title="Mapa de ubicación RC La Vila"
           />
           <div>

@@ -14,40 +14,35 @@ export const specs = [
 ];
 
 export const facilities = [
-  //TODO: BOXES EN PROCESO
   {
     title: "Boxes cubiertos",
     description:
-      "Zona de boxes con mesa de trabajo y bancada para más de 40 pilotos.",
+      "Zona de boxes cubierta con mesa de trabajo y bancada para más de 40 pilotos, en proceso de adecuación final.",
   },
-  //todo: PODIO EN PROCESO, LA ZONA DE MECÁNICOS ESTARÁ EN UN FUTURO, AHORA MISMO SOLO DISPONEMOS DEL CONTENEDOR MARITIMO PARA HACER DE PODIO.
   {
-    title: "Podio y zona de mecánicos",
+    title: "Podio",
     description:
-      "Contenedor de barco sobre el pit lane, aún en proceso de adecuación (escaleras, barandillas, etc.). Podio cubierto con mesa de mecánicos protegida de la lluvia.",
+      "Contenedor marítimo sobre el pit lane que hará las veces de podio, aún en proceso de adecuación (escaleras y barandillas). La zona de mecánicos cubierta llegará en una fase posterior.",
   },
-  //TODO: REVISAR COMO ESTA PLANTEADA LA FRASE
   {
     title: "Pit lane",
     description:
       "Entrada y salida de boxes para no cortar el paso a los coches que ruedan.",
   },
-  //todo: todavia no esta la zona de limpieza (agua y aire)
   {
     title: "Limpieza y carburación",
     description:
-      "Zona de lavado con agua y mesa de carburación separada. No dispone de compresor de aire.",
+      "Zona de lavado con agua y mesa de carburación previstas, todavía pendientes de instalar. No dispone de compresor de aire.",
   },
   {
     title: "Iluminación",
     description:
       "Torres de luz sobre pista y boxes para poder entrenar con luz artificial.",
   },
-  //TODO: todavia no hay servicios para los pilotos que acudan al circuito, el acceso sí que esta acotado por el vallado ya finalizado
   {
-    title: "Servicios y acceso",
+    title: "Acceso y servicios",
     description:
-      "Aseos, cafetería y aparcamiento dentro de la parcela. El vallado perimetral está prácticamente acabado, por lo que el acceso al circuito deberá gestionarse poniéndose en contacto con el club.",
+      "Aparcamiento dentro de la parcela y vallado perimetral ya finalizado: el acceso al circuito se gestiona contactando con el club. Los aseos y la cafetería todavía no están disponibles.",
   },
 ];
 

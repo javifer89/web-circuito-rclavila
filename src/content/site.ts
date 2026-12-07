@@ -45,8 +45,18 @@ export const site = {
     active: true,
     title: "Instalaciones en mejora",
     message:
-      "Cerramiento perimetral en ejecución. El acceso a socios se mantiene abierto durante las obras.",
+      "Cerramiento perimetral finalizado. Boxes y podio en proceso de adecuación. El acceso a socios se mantiene abierto durante las obras.",
   },
+} as const;
+
+/** Real embeddable map for the track location (longitude/latitude from the Google Maps pin). */
+export const mapsEmbedUrl =
+  "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d322.85825396956795!2d-0.18863109984290002!3d38.52485821506854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2ses!4v1794780048269!5m2!1ses!2ses";
+
+/** Coordinates of the track (same pin used by the map embed). */
+export const geo = {
+  latitude: 38.52485821506854,
+  longitude: -0.18863109984290002,
 } as const;
 
 export const nav = [

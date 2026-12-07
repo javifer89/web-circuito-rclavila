@@ -4,9 +4,11 @@ import { Section } from "@/components/layout/container";
 import { Faq } from "@/components/ui/faq";
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { ButtonLink } from "@/components/ui/button";
+import { JsonLd } from "@/components/json-ld";
 import { events, eventTypes, formatEventDate, eventDayMonth, type CircuitEvent } from "@/content/eventos";
 import { site } from "@/content/site";
 import { whatsappUrl } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 
 export const ensureStatic = "navigation";
 
@@ -19,16 +21,9 @@ export const metadata: Metadata = {
     title: "Calendario RC La Vila - Próximos eventos",
     description:
       "Calendario de eventos del circuito RC La Vila: pruebas sociales, campeonato interno, entrenamientos y carreras abiertas.",
-    url: "https://www.rclavila.com/calendario",
+    url: `${site.url}/calendario`,
     siteName: site.name,
-    images: [
-      {
-        url: "https://www.rclavila.com/calendario",
-        width: 1200,
-        height: 630,
-        alt: "Calendario de eventos RC La Vila",
-      },
-    ],
+    images: [ogImages.calendario],
     type: "website",
   },
   twitter: {
@@ -36,8 +31,7 @@ export const metadata: Metadata = {
     title: "Calendario RC La Vila - Próximos eventos",
     description:
       "Calendario de eventos del circuito RC La Vila: fechas de pruebas y carreras.",
-    images: ["https://www.rclavila.com/calendario"],
-    site: "@rclavila",
+    images: [ogImages.calendario.url],
   },
   alternates: { canonical: "/calendario" },
 };
@@ -79,6 +73,37 @@ export default function CalendarioPage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": events.map((event) => ({
+            "@type": "Event",
+            name: event.title,
+            startDate: event.date,
+            description: event.summary,
+            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+            eventStatus: "https://schema.org/EventScheduled",
+            url: `${site.url}/calendario`,
+            location: {
+              "@type": "Place",
+              name: site.legalName,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: site.address.street,
+                postalCode: site.address.postalCode,
+                addressLocality: site.address.town,
+                addressRegion: site.address.region,
+                addressCountry: "ES",
+              },
+            },
+            organizer: {
+              "@type": "Organization",
+              name: site.legalName,
+              url: site.url,
+            },
+          })),
+        }}
+      />
       <PageHeader
         eyebrow="Calendario"
         title="Próximos eventos"

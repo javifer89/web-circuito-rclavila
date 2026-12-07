@@ -5,6 +5,7 @@ import { Section } from "@/components/layout/container";
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { ButtonLink } from "@/components/ui/button";
 import { site, whatsappUrl } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 import vistaAerea from "@/assets/vista aerea circuito.jpeg";
 import fotoSocios from "@/assets/foto sudaderas nuevas.jpeg";
 
@@ -19,16 +20,9 @@ export const metadata: Metadata = {
     title: "Galería RC La Vila - El circuito en imágenes",
     description:
       "Fotos y vídeos del circuito RC La Vila: pista, boxes, pruebas sociales y campeonato.",
-    url: "https://www.rclavila.com/galeria",
+    url: `${site.url}/galeria`,
     siteName: site.name,
-    images: [
-      {
-        url: "https://www.rclavila.com/galeria",
-        width: 1200,
-        height: 630,
-        alt: "Galería de fotos RC La Vila",
-      },
-    ],
+    images: [ogImages.galeria],
     type: "website",
   },
   twitter: {
@@ -36,8 +30,7 @@ export const metadata: Metadata = {
     title: "Galería RC La Vila - El circuito en imágenes",
     description:
       "Fotos y vídeos del circuito RC La Vila: pista, boxes y pruebas sociales.",
-    images: ["https://www.rclavila.com/galeria"],
-    site: "@rclavila",
+    images: [ogImages.galeria.url],
   },
   alternates: { canonical: "/galeria" },
 };

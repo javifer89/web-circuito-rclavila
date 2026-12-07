@@ -7,6 +7,7 @@ import { ButtonLink, ArrowRight } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
 import { posts, getPost, formatPostDate } from "@/content/noticias";
 import { site } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -34,6 +35,13 @@ export async function generateMetadata({
       description: post.excerpt,
       publishedTime: post.date,
       url: `${site.url}/noticias/${post.slug}`,
+      images: [ogImages.noticias],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [ogImages.noticias.url],
     },
   };
 }
@@ -56,6 +64,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           datePublished: post.date,
           description: post.excerpt,
           articleSection: post.tag,
+          image: new URL(ogImages.noticias.url, site.url).href,
           publisher: {
             "@type": "Organization",
             name: site.legalName,

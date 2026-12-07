@@ -4,8 +4,10 @@ import { Section } from "@/components/layout/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Faq } from "@/components/ui/faq";
 import { ButtonLink, ArrowRight } from "@/components/ui/button";
+import { JsonLd } from "@/components/json-ld";
 import { plans, dayPass, included, notIncluded } from "@/content/tarifas";
 import { site } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 import { cn } from "@/lib/cn";
 
 export const ensureStatic = "navigation";
@@ -19,16 +21,9 @@ export const metadata: Metadata = {
     title: "Tarifas RC La Vila - Cuotas de socio",
     description:
       "Cuotas de socio del circuito RC La Vila: mensual, trimestral y juvenil. Acceso a pista y boxes. Sin permanencia obligatoria.",
-    url: "https://www.rclavila.com/tarifas",
+    url: `${site.url}/tarifas`,
     siteName: site.name,
-    images: [
-      {
-        url: "https://www.rclavila.com/precios",
-        width: 1200,
-        height: 630,
-        alt: "Tarifas y cuotas del circuito RC La Vila",
-      },
-    ],
+    images: [ogImages.tarifas],
     type: "website",
   },
   twitter: {
@@ -36,8 +31,7 @@ export const metadata: Metadata = {
     title: "Tarifas RC La Vila - Cuotas de socio",
     description:
       "Cuotas de socio del circuito RC La Vila. Acceso a pista y boxes. Sin permanencia.",
-    images: ["https://www.rclavila.com/precios"],
-    site: "@rclavila",
+    images: [ogImages.tarifas.url],
   },
   alternates: { canonical: "/tarifas" },
 };
@@ -72,6 +66,17 @@ const faqs = [
 export default function TarifasPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }}
+      />
       <PageHeader
         eyebrow="Tarifas"
         title="Cuotas de socio"

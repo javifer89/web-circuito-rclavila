@@ -6,6 +6,7 @@ import { MediaPlaceholder } from "@/components/ui/media-placeholder";
 import { ArrowRight } from "@/components/ui/button";
 import { posts, formatPostDate } from "@/content/noticias";
 import { site } from "@/content/site";
+import { ogImages } from "@/content/og-images";
 
 export const ensureStatic = "navigation";
 
@@ -18,16 +19,9 @@ export const metadata: Metadata = {
     title: "Noticias RC La Vila - Últimas novedades",
     description:
       "Noticias del club RC La Vila: avances de obra, resultados de las pruebas sociales y novedades de la instalación.",
-    url: "https://www.rclavila.com/noticias",
+    url: `${site.url}/noticias`,
     siteName: site.name,
-    images: [
-      {
-        url: "https://www.rclavila.com/noticias",
-        width: 1200,
-        height: 630,
-        alt: "Portada de noticia RC La Vila",
-      },
-    ],
+    images: [ogImages.noticias],
     type: "website",
   },
   twitter: {
@@ -35,8 +29,7 @@ export const metadata: Metadata = {
     title: "Noticias RC La Vila - Últimas novedades",
     description:
       "Noticias del club RC La Vila: avances de obra, resultados de las pruebas sociales y novedades de la instalación.",
-    images: ["https://www.rclavila.com/noticias"],
-    site: "@rclavila",
+    images: [ogImages.noticias.url],
   },
   alternates: { canonical: "/noticias" },
 };
