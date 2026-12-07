@@ -12,7 +12,7 @@ export const site = {
   url: "https://www.rclavila.com",
 
   /** Update this when the content changes; it drives the sitemap dates. */
-  lastUpdated: "2026-11-15",
+  lastUpdated: "2026-12-08",
   // TODO(contenido): sustituir por los datos reales de contacto.
   contact: {
     email: "info@rclavila.com",

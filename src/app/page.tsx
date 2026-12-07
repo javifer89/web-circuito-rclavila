@@ -4,7 +4,8 @@ import { ButtonLink, ArrowRight } from "@/components/ui/button";
 import { Container, Section } from "@/components/layout/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
-import { whatsappUrl, mapsEmbedUrl } from "@/content/site";
+import { whatsappUrl } from "@/content/site";
+import { MapEmbed } from "@/components/ui/map-embed";
 import { classes } from "@/content/circuito";
 import { upcomingEvents, eventDayMonth, eventTypes } from "@/content/eventos";
 import { posts, formatPostDate } from "@/content/noticias";
@@ -341,16 +342,7 @@ export default function HomePage() {
               </a>
             </div>
 
-            <iframe
-              src={mapsEmbedUrl}
-              width="100%"
-              height="450"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-              title="Ubicación del circuito RC La Vila en Villajoyosa"
-            />
+            <MapEmbed title="Ubicación del circuito RC La Vila en Villajoyosa" height={450} />
           </div>
         </div>
       </Section>

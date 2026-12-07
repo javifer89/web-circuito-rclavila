@@ -4,7 +4,8 @@ import { Section } from "@/components/layout/container";
 import { Faq } from "@/components/ui/faq";
 import { ContactForm } from "@/components/forms/contact-form";
 import { JsonLd } from "@/components/json-ld";
-import { site, whatsappUrl, mapsUrl, mapsEmbedUrl } from "@/content/site";
+import { site, whatsappUrl, mapsUrl } from "@/content/site";
+import { MapEmbed } from "@/components/ui/map-embed";
 import { ogImages } from "@/content/og-images";
 
 export const ensureStatic = "navigation";
@@ -129,16 +130,7 @@ export default function ContactoPage() {
 
       <Section className="border-t border-line bg-surface/60">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <iframe
-            width="100%"
-            height="400"
-            style={{ border: "none" }}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-            src={mapsEmbedUrl}
-            title="Mapa de ubicación RC La Vila"
-          />
+          <MapEmbed title="Mapa de ubicación RC La Vila" height={400} />
           <div>
             <p className="eyebrow">Cómo llegar</p>
             <h2 className="display-lg mt-3 text-3xl text-dust sm:text-4xl">

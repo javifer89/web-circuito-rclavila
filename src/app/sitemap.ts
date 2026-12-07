@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { posts } from "@/content/noticias";
 
-const staticRoutes: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" }> = [
+const staticRoutes: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }> = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/el-circuito", priority: 0.9, changeFrequency: "monthly" },
   { path: "/tarifas", priority: 0.9, changeFrequency: "monthly" },
@@ -12,6 +12,7 @@ const staticRoutes: Array<{ path: string; priority: number; changeFrequency: "we
   { path: "/galeria", priority: 0.6, changeFrequency: "monthly" },
   { path: "/el-club", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contacto", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/legal", priority: 0.2, changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -14,7 +14,7 @@ export const ensureStatic = "navigation";
 export const metadata: Metadata = {
   title: ["Galería RC La Vila", "El circuito en imágenes"].join(" · "),
   description:
-    "Fotos y vídeos del circuito RC La Vila: pista, boxes, pruebas sociales y campeonato. El galería se irá llenando con material del club.",
+    "Fotos y vídeos del circuito RC La Vila: pista, boxes, pruebas sociales y campeonato. La galería se irá llenando con material del club.",
   keywords: ["circuito", "rc", "villajoyosa", "galería", "fotos", "videos", "pista"],
   openGraph: {
     title: "Galería RC La Vila - El circuito en imágenes",
