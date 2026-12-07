@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { site, whatsappUrl } from "@/content/site";
+import { Field, ConsentField, inputClass } from "@/components/forms/fields";
+import { cn } from "@/lib/cn";
 
 type FormMode = "mailto" | "formspree";
 
@@ -14,141 +16,141 @@ type FormValues = {
   consent: boolean;
 };
 
-export function ContactForm({ formMode = "formspree", formspreeId = "xppdpgdo" }: { formMode?: FormMode; formspreeId?: string }) {
-  const [values, setValues] = useState<FormValues>({
-    name: "",
-    email: "",
-    phone: "",
-    topic: "Información general",
-    message: "",
-    consent: false,
-  });
+type SubmitState = "idle" | "submitting" | "success" | "error";
 
-  function update<K extends keyof FormValues>(key: K, value: string | boolean) {
+const initialValues: FormValues = {
+  name: "",
+  email: "",
+  phone: "",
+  topic: "Información general",
+  message: "",
+  consent: false,
+};
+
+export function ContactForm({
+  formMode = "formspree",
+  formspreeId = "xppdpgdo",
+}: {
+  formMode?: FormMode;
+  formspreeId?: string;
+}) {
+  const [values, setValues] = useState<FormValues>(initialValues);
+  const [status, setStatus] = useState<SubmitState>("idle");
+
+  function update<K extends keyof FormValues>(key: K, value: FormValues[K]) {
     setValues((current) => ({ ...current, [key]: value }));
+    if (status === "success" || status === "error") setStatus("idle");
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    
-    if (!values.consent) {
-      update("consent", false);
-      return;
-    }
+    if (!values.consent) return;
 
-    // Modo formspree
     if (formMode === "formspree" && formspreeId) {
-      const formData = new FormData(event.target as HTMLFormElement);
-      const data = Object.fromEntries(formData.entries());
-      
-      fetch(`https://formspree.io/${formspreeId}`, {
-        method: "POST",
-        body: formData,
-        headers: {
-          "Accept": "application/json"
-        }
-      })
-      .then(response => {
-        if (response.ok) {
-          // Éxito - resetear formulario
-          setValues({
-            name: "",
-            email: "",
-            phone: "",
-            topic: "Información general",
-            message: "",
-            consent: false,
-          });
-        } else {
-          throw new Error("Error al enviar");
-        }
-      })
-      .catch(error => {
-        console.error("Error enviando a formspree:", error);
-      });
+      setStatus("submitting");
+      try {
+        const formData = new FormData(event.currentTarget);
+        const response = await fetch(`https://formspree.io/${formspreeId}`, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" },
+        });
+
+        if (!response.ok) throw new Error(`Formspree respondió ${response.status}`);
+
+        setValues(initialValues);
+        setStatus("success");
+      } catch (error) {
+        console.error("Error enviando a Formspree:", error);
+        setStatus("error");
+      }
       return;
     }
 
-    // Modo mailto (original)
     if (formMode === "mailto") {
-      const mailto = `
-        subject: Web · ${values.topic} · ${values.name}
-        lines: [
-          ["Nombre", values.name],
-          ["Email", values.email],
-          ["Teléfono", values.phone],
-          ["Asunto", values.topic],
-        ],
+      const subject = `Web · ${values.topic} · ${values.name}`;
+      const body = [
+        `Nombre: ${values.name}`,
+        `Email: ${values.email}`,
+        `Teléfono: ${values.phone}`,
+        `Asunto: ${values.topic}`,
         "",
         "Mensaje:",
-        values.message
-      `;
+        values.message,
+      ].join("\n");
 
-      window.location.href = `mailto:${site.contact.email}?${encodeURIComponent(mailto)}`;
-      return;
+      window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(
+        subject,
+      )}&body=${encodeURIComponent(body)}`;
     }
   }
 
+  const submitting = status === "submitting";
+
   return (
-    <form onSubmit={handleSubmit} className="grid gap-5" autoComplete="off">
+    <form onSubmit={handleSubmit} className="relative grid gap-5">
+      {/* Honeypot: hidden from users, Formspree drops submissions that fill it. */}
+      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+        <label htmlFor="contact-company">No rellenar este campo</label>
+        <input
+          id="contact-company"
+          type="text"
+          name="_gotcha"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Nombre y apellidos
-          </label>
+        <Field label="Nombre y apellidos" htmlFor="contact-name" required>
           <input
+            id="contact-name"
             type="text"
             name="name"
             required
             value={values.name}
-            onChange={(e) => update("name", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("name", event.target.value)}
+            className={inputClass}
             placeholder="Nombre y apellidos"
             autoComplete="name"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Email
-          </label>
+        <Field label="Email" htmlFor="contact-email" required>
           <input
+            id="contact-email"
             type="email"
             name="email"
             required
             value={values.email}
-            onChange={(e) => update("email", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("email", event.target.value)}
+            className={inputClass}
             placeholder="tu@email.com"
             autoComplete="email"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Teléfono
-          </label>
+        <Field label="Teléfono" htmlFor="contact-phone">
           <input
+            id="contact-phone"
             type="tel"
             name="phone"
             value={values.phone}
-            onChange={(e) => update("phone", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("phone", event.target.value)}
+            className={inputClass}
             placeholder="600 000 000"
             autoComplete="tel"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Asunto
-          </label>
+        <Field label="Asunto" htmlFor="contact-topic" required>
           <select
+            id="contact-topic"
             name="topic"
             required
             value={values.topic}
-            onChange={(e) => update("topic", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("topic", event.target.value)}
+            className={inputClass}
           >
             <option value="Información general">Información general</option>
             <option value="Quiero hacerme socio">Quiero hacerme socio</option>
@@ -156,51 +158,70 @@ export function ContactForm({ formMode = "formspree", formspreeId = "xppdpgdo" }
             <option value="Eventos y carreras">Eventos y carreras</option>
             <option value="Prensa y colaboraciones">Prensa y colaboraciones</option>
           </select>
-        </div>
+        </Field>
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-dust mb-2">
-          Mensaje
-        </label>
+      <Field label="Mensaje" htmlFor="contact-message" required>
         <textarea
+          id="contact-message"
           name="message"
           rows={5}
           required
           value={values.message}
-          onChange={(e) => update("message", e.target.value)}
-          className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+          onChange={(event) => update("message", event.target.value)}
+          className={inputClass}
           placeholder="Cuéntanos qué necesitas..."
-        ></textarea>
-      </div>
+        />
+      </Field>
 
-      <div className="mt-4 flex items-start">
-        <div className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            name="consent"
-            checked={values.consent}
-            onChange={(e) => update("consent", e.target.checked)}
-            className="w-4 h-4 rounded border-accent focus:ring-accent"
-          />
-          <span className="text-sm text-dust">
-            He leído y acepto la política de privacidad
-          </span>
-        </div>
-      </div>
+      <ConsentField
+        id="contact-consent"
+        checked={values.consent}
+        onChange={(value) => update("consent", value)}
+      >
+        He leído y acepto la{" "}
+        <a href="/legal" className="text-dust underline underline-offset-2 hover:text-accent">
+          política de privacidad
+        </a>
+        .
+      </ConsentField>
 
-      <div className="mt-6 flex gap-3">
+      {status === "success" ? (
+        <p
+          role="status"
+          className="border border-lime/40 bg-lime/[0.06] px-4 py-3 text-sm text-lime"
+        >
+          Mensaje enviado. Te responderemos en horario de oficina.
+        </p>
+      ) : null}
+
+      {status === "error" ? (
+        <p
+          role="alert"
+          className="border border-accent/50 bg-accent/[0.08] px-4 py-3 text-sm text-accent-soft"
+        >
+          No se pudo enviar el mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.
+        </p>
+      ) : null}
+
+      <div className="mt-2 flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          className="flex-1 bg-accent text-asphalt py-3 px-6 text-sm font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-accent-soft"
+          disabled={submitting}
+          className={cn(
+            "flex-1 bg-accent px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-asphalt transition-colors hover:bg-accent-soft",
+            submitting && "cursor-not-allowed opacity-70",
+          )}
         >
-          Enviar formulario
+          {submitting ? "Enviando…" : "Enviar formulario"}
         </button>
         <a
-          href={whatsappUrl(`Hola, consultas del sitio web. Nombre: ${values.name} - Email: ${values.email} - Tema: ${values.topic}`)}
+          href={whatsappUrl(
+            `Hola, consultas del sitio web. Nombre: ${values.name} - Email: ${values.email} - Tema: ${values.topic}`,
+          )}
           target="_blank"
           rel="noopener noreferrer"
-          className="border border-asphalt/30 px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-asphalt transition-colors hover:border-asphalt"
+          className="inline-flex items-center justify-center border border-line px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-dust transition-colors hover:border-dust hover:bg-surface-2"
         >
           Continuar por WhatsApp
         </a>

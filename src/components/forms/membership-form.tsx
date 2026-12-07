@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { site, whatsappUrl } from "@/content/site";
+import { Field, ConsentField, inputClass } from "@/components/forms/fields";
+import { cn } from "@/lib/cn";
 
 type FormMode = "mailto" | "formspree";
 
@@ -18,186 +20,177 @@ type FormValues = {
   consent: boolean;
 };
 
-export function MembershipForm({ formMode = "formspree", formspreeId = "xkjrjlrk" }: { formMode?: FormMode; formspreeId?: string }) {
-  const [values, setValues] = useState<FormValues>({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    birthDate: "",
-    category: "Buggy 1/8",
-    modality: "Cuota mensual",
-    payment: "Transferencia",
-    notes: "",
-    consent: false,
-  });
+type SubmitState = "idle" | "submitting" | "success" | "error";
 
-  function update<K extends keyof FormValues>(key: K, value: string | boolean) {
+const initialValues: FormValues = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  birthDate: "",
+  category: "Buggy 1/8",
+  modality: "Cuota mensual",
+  payment: "Transferencia",
+  notes: "",
+  consent: false,
+};
+
+export function MembershipForm({
+  formMode = "formspree",
+  formspreeId = "xkjrjlrk",
+}: {
+  formMode?: FormMode;
+  formspreeId?: string;
+}) {
+  const [values, setValues] = useState<FormValues>(initialValues);
+  const [status, setStatus] = useState<SubmitState>("idle");
+
+  function update<K extends keyof FormValues>(key: K, value: FormValues[K]) {
     setValues((current) => ({ ...current, [key]: value }));
+    if (status === "success" || status === "error") setStatus("idle");
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    
-    if (!values.consent) {
-      update("consent", false);
-      return;
-    }
+    if (!values.consent) return;
 
-    // Modo formspree
     if (formMode === "formspree" && formspreeId) {
-      const formData = new FormData(event.target as HTMLFormElement);
-      const data = Object.fromEntries(formData.entries());
-      
-      fetch(`https://formspree.io/${formspreeId}`, {
-        method: "POST",
-        body: formData,
-        headers: {
-          "Accept": "application/json"
-        }
-      })
-      .then(response => {
-        if (response.ok) {
-          // Éxito - resetear formulario
-          setValues({
-            firstName: "",
-            lastName: "",
-            email: "",
-            phone: "",
-            birthDate: "",
-            category: "Buggy 1/8",
-            modality: "Cuota mensual",
-            payment: "Transferencia",
-            notes: "",
-            consent: false,
-          });
-        } else {
-          throw new Error("Error al enviar");
-        }
-      })
-      .catch(error => {
-        console.error("Error enviando a formspree:", error);
-      });
+      setStatus("submitting");
+      try {
+        const formData = new FormData(event.currentTarget);
+        const response = await fetch(`https://formspree.io/${formspreeId}`, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" },
+        });
+
+        if (!response.ok) throw new Error(`Formspree respondió ${response.status}`);
+
+        setValues(initialValues);
+        setStatus("success");
+      } catch (error) {
+        console.error("Error enviando a Formspree:", error);
+        setStatus("error");
+      }
       return;
     }
 
-    // Modo mailto (original)
     if (formMode === "mailto") {
       const fullName = `${values.firstName} ${values.lastName}`.trim();
-      
-      const mailto = `
-        subject: Alta de socio · ${fullName}
-        lines: [
-          ["Nombre", fullName],
-          ["Email", values.email],
-          ["Teléfono", values.phone],
-          ["Fecha de nacimiento", values.birthDate],
-          ["Categoría", values.category],
-          ["Modalidad de cuota", values.modality],
-          ["Forma de pago preferida", values.payment],
-        ],
+      const subject = `Alta de socio · ${fullName}`;
+      const body = [
+        `Nombre: ${fullName}`,
+        `Email: ${values.email}`,
+        `Teléfono: ${values.phone}`,
+        `Fecha de nacimiento: ${values.birthDate}`,
+        `Categoría: ${values.category}`,
+        `Modalidad de cuota: ${values.modality}`,
+        `Forma de pago preferida: ${values.payment}`,
         "",
-        "Comentarios:",
-        values.notes || "—",
+        `Comentarios: ${values.notes || "—"}`,
         "",
         "Solicito el alta como socio del club y declaro haber leído el reglamento interno.",
-      `;
+      ].join("\n");
 
-      window.location.href = `mailto:${site.contact.email}?${encodeURIComponent(mailto)}`;
-      return;
+      window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(
+        subject,
+      )}&body=${encodeURIComponent(body)}`;
     }
   }
 
+  const submitting = status === "submitting";
+
   return (
-    <form onSubmit={handleSubmit} className="grid gap-5" autoComplete="off">
+    <form onSubmit={handleSubmit} className="relative grid gap-5">
+      {/* Honeypot: hidden from users, Formspree drops submissions that fill it. */}
+      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+        <label htmlFor="membership-company">No rellenar este campo</label>
+        <input
+          id="membership-company"
+          type="text"
+          name="_gotcha"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Nombre
-          </label>
+        <Field label="Nombre" htmlFor="membership-first-name" required>
           <input
+            id="membership-first-name"
             type="text"
             name="firstName"
             required
             value={values.firstName}
-            onChange={(e) => update("firstName", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("firstName", event.target.value)}
+            className={inputClass}
             placeholder="Nombre"
             autoComplete="given-name"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Apellidos
-          </label>
+        <Field label="Apellidos" htmlFor="membership-last-name" required>
           <input
+            id="membership-last-name"
             type="text"
             name="lastName"
             required
             value={values.lastName}
-            onChange={(e) => update("lastName", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("lastName", event.target.value)}
+            className={inputClass}
             placeholder="Apellidos"
             autoComplete="family-name"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Email
-          </label>
+        <Field label="Email" htmlFor="membership-email" required>
           <input
+            id="membership-email"
             type="email"
             name="email"
             required
             value={values.email}
-            onChange={(e) => update("email", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("email", event.target.value)}
+            className={inputClass}
             placeholder="tu@email.com"
             autoComplete="email"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Teléfono
-          </label>
+        <Field label="Teléfono" htmlFor="membership-phone" required>
           <input
+            id="membership-phone"
             type="tel"
             name="phone"
+            required
             value={values.phone}
-            onChange={(e) => update("phone", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("phone", event.target.value)}
+            className={inputClass}
             placeholder="600 000 000"
             autoComplete="tel"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Fecha de nacimiento
-          </label>
+        <Field label="Fecha de nacimiento" htmlFor="membership-birth-date" required>
           <input
+            id="membership-birth-date"
             type="date"
             name="birthDate"
             required
             value={values.birthDate}
-            onChange={(e) => update("birthDate", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("birthDate", event.target.value)}
+            className={inputClass}
           />
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Categoría
-          </label>
+        <Field label="Categoría" htmlFor="membership-category" required>
           <select
+            id="membership-category"
             name="category"
             required
             value={values.category}
-            onChange={(e) => update("category", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("category", event.target.value)}
+            className={inputClass}
           >
             <option value="Buggy 1/8">Buggy 1/8</option>
             <option value="Truggy 1/8">Truggy 1/8</option>
@@ -205,84 +198,97 @@ export function MembershipForm({ formMode = "formspree", formspreeId = "xkjrjlrk
             <option value="E-buggy 1/8">E-buggy 1/8</option>
             <option value="Todavía no compito">Todavía no compito</option>
           </select>
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Modalidad de cuota
-          </label>
+        <Field label="Modalidad de cuota" htmlFor="membership-modality" required>
           <select
+            id="membership-modality"
             name="modality"
             required
             value={values.modality}
-            onChange={(e) => update("modality", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("modality", event.target.value)}
+            className={inputClass}
           >
             <option value="Cuota mensual">Cuota mensual</option>
             <option value="Cuota trimestral">Cuota trimestral</option>
             <option value="Cuota juvenil">Cuota juvenil</option>
           </select>
-        </div>
+        </Field>
 
-        <div>
-          <label className="block text-sm font-medium text-dust mb-2">
-            Forma de pago preferida
-          </label>
+        <Field label="Forma de pago preferida" htmlFor="membership-payment" required>
           <select
+            id="membership-payment"
             name="payment"
             required
             value={values.payment}
-            onChange={(e) => update("payment", e.target.value)}
-            className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+            onChange={(event) => update("payment", event.target.value)}
+            className={inputClass}
           >
             <option value="Transferencia">Transferencia</option>
             <option value="Domiciliación bancaria">Domiciliación bancaria</option>
             <option value="Efectivo en secretaría">Efectivo en secretaría</option>
           </select>
-        </div>
+        </Field>
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-dust mb-2">
-          Comentarios (opcional)
-        </label>
+      <Field label="Comentarios (opcional)" htmlFor="membership-notes">
         <textarea
+          id="membership-notes"
           name="notes"
           rows={4}
           value={values.notes}
-          onChange={(e) => update("notes", e.target.value)}
-          className="w-full px-4 py-3 border border-line rounded-md focus:outline-none focus:border-accent"
+          onChange={(event) => update("notes", event.target.value)}
+          className={inputClass}
           placeholder="Material que usas, dudas sobre el alta…"
-        ></textarea>
-      </div>
+        />
+      </Field>
 
-      <div className="mt-4 flex items-start">
-        <div className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            name="consent"
-            checked={values.consent}
-            onChange={(e) => update("consent", e.target.checked)}
-            className="w-4 h-4 rounded border-accent focus:ring-accent"
-          />
-          <span className="text-sm text-dust">
-            Acepto el reglamento interno y la política de privacidad
-          </span>
-        </div>
-      </div>
+      <ConsentField
+        id="membership-consent"
+        checked={values.consent}
+        onChange={(value) => update("consent", value)}
+      >
+        Acepto el reglamento interno y la{" "}
+        <a href="/legal" className="text-dust underline underline-offset-2 hover:text-accent">
+          política de privacidad
+        </a>
+        .
+      </ConsentField>
 
-      <div className="mt-6 flex gap-3">
+      {status === "success" ? (
+        <p
+          role="status"
+          className="border border-lime/40 bg-lime/[0.06] px-4 py-3 text-sm text-lime"
+        >
+          Solicitud enviada. La junta te contactará para confirmar el alta.
+        </p>
+      ) : null}
+
+      {status === "error" ? (
+        <p
+          role="alert"
+          className="border border-accent/50 bg-accent/[0.08] px-4 py-3 text-sm text-accent-soft"
+        >
+          No se pudo enviar la solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.
+        </p>
+      ) : null}
+
+      <div className="mt-2 flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          className="flex-1 bg-accent text-asphalt py-3 px-6 text-sm font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-accent-soft"
+          disabled={submitting}
+          className={cn(
+            "flex-1 bg-accent px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-asphalt transition-colors hover:bg-accent-soft",
+            submitting && "cursor-not-allowed opacity-70",
+          )}
         >
-          Enviar solicitud
+          {submitting ? "Enviando…" : "Enviar solicitud"}
         </button>
         <a
-          href={whatsappUrl(`Hola, quiero hacerme socio.`)}
+          href={whatsappUrl("Hola, quiero hacerme socio.")}
           target="_blank"
           rel="noopener noreferrer"
-          className="border border-asphalt/30 px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-asphalt transition-colors hover:border-asphalt"
+          className="inline-flex items-center justify-center border border-line px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-dust transition-colors hover:border-dust hover:bg-surface-2"
         >
           WhatsApp
         </a>

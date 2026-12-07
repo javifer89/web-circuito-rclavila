@@ -1,6 +1,6 @@
 "use client";
 
-import { site, whatsappUrl } from "@/content/site";
+import { whatsappUrl } from "@/content/site";
 import { usePathname } from "next/navigation";
 
 export function WhatsappFloat() {
@@ -21,11 +21,10 @@ export function WhatsappFloat() {
   };
 
   const initialMessage = getInitialMessage();
-  const whatsappMessage = encodeURIComponent(initialMessage);
 
   return (
     <a
-      href={whatsappUrl(whatsappMessage)}
+      href={whatsappUrl(initialMessage)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
