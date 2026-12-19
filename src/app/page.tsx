@@ -148,13 +148,18 @@ export default function HomePage() {
       <Section className="border-t border-line bg-surface/60">
         <SectionHeading
           eyebrow="Categorías"
-          title="Cuatro formas de estar en pista"
+          title="Cinco formas de estar en pista"
           description="Cada categoría corre con su propia manga. No hace falta tener el coche más rápido para empezar: hace falta tener uno que aguante."
         />
 
-        <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
           {classes.map((item, index) => (
-            <article key={item.name} className="group bg-asphalt p-6 transition-colors hover:bg-surface-2">
+            <article
+              key={item.name}
+              className={`group bg-asphalt p-6 transition-colors hover:bg-surface-2 ${
+                index === classes.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""
+              }`}
+            >
               <p className="display-md text-3xl text-line">0{index + 1}</p>
               <h3 className="display-md mt-4 text-xl text-dust">{item.name}</h3>
               <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-accent">{item.engine}</p>
@@ -336,14 +341,14 @@ export default function HomePage() {
                 href="https://www.instagram.com/rclavila"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center border border-asphalt/30 px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-asphalt transition-colors hover:border-asphalt"
+                className="inline-flex items-center justify-center border border-line px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-dust transition-colors hover:border-dust hover:bg-surface-2"
               >
                 Instagram
               </a>
             </div>
-
-            <MapEmbed title="Ubicación del circuito RC La Vila en Villajoyosa" height={450} />
           </div>
+
+          <MapEmbed title="Ubicación del circuito RC La Vila en Villajoyosa" height={450} />
         </div>
       </Section>
     </>

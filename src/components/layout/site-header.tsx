@@ -34,13 +34,6 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-line bg-asphalt/85 backdrop-blur-md">
-        <a
-          href="#contenido"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-asphalt"
-        >
-          Saltar al contenido
-        </a>
-
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-20">
           <Link
             href="/"

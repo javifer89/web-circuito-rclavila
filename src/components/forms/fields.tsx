@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export const inputClass =
-  "w-full border border-line bg-asphalt px-4 py-3 text-sm text-dust placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none";
+  "w-full border border-line bg-asphalt px-4 py-3 text-sm text-dust placeholder:text-muted/60 transition-colors focus:border-accent";
 
 export const labelClass =
   "mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted";
