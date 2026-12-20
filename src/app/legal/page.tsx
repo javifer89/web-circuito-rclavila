@@ -114,13 +114,16 @@ export default function LegalPage() {
               Política de cookies
             </h3>
             <p className="text-sm leading-relaxed text-muted">
-              Este sitio no utiliza cookies de publicidad ni de seguimiento. Únicamente puede usar
-              cookies técnicas necesarias para el funcionamiento de la web y del reproductor de
-              mapas, si se activa.
+              El mapa de Google Maps carga automáticamente al mostrar la página, usando las
+              coordenadas geográficas del circuito. Google puede recibir la dirección IP del
+              visitante y usar sus propias cookies y almacenamiento, tal como describe su
+              política de privacidad.
             </p>
             <p className="text-xs leading-relaxed text-muted/60">
-              Si en el futuro se incorporan herramientas de analítica o vídeos embebidos, se
-              solicitará consentimiento previo mediante un panel de configuración.
+              Este sitio no utiliza cookies de publicidad ni de seguimiento propio. Google
+              puede establecer sus propias cookies y almacenamiento al cargar el mapa
+              automáticamente, que siempre muestra el circuito con sus marcadores de
+              ubicación.
             </p>
           </div>
         </div>

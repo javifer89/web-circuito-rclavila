@@ -4,7 +4,7 @@ import { ButtonLink, ArrowRight } from "@/components/ui/button";
 import { Container, Section } from "@/components/layout/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MediaPlaceholder } from "@/components/ui/media-placeholder";
-import { whatsappUrl } from "@/content/site";
+import { whatsappUrl, geo } from "@/content/site";
 import { MapEmbed } from "@/components/ui/map-embed";
 import { classes } from "@/content/circuito";
 import { upcomingEvents, eventDayMonth, eventTypes } from "@/content/eventos";
@@ -349,6 +349,14 @@ export default function HomePage() {
           </div>
 
           <MapEmbed title="Ubicación del circuito RC La Vila en Villajoyosa" height={450} />
+          <a
+            href={`https://www.google.com/maps/@${geo.latitude},${geo.longitude},17z`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center justify-center gap-2 border border-line px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-dust transition-colors hover:border-dust"
+          >
+            Abrir en Google Maps
+          </a>
         </div>
       </Section>
     </>

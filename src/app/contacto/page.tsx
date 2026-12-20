@@ -4,7 +4,7 @@ import { Section } from "@/components/layout/container";
 import { Faq } from "@/components/ui/faq";
 import { ContactForm } from "@/components/forms/contact-form";
 import { JsonLd } from "@/components/json-ld";
-import { site, whatsappUrl, mapsUrl } from "@/content/site";
+import { site, whatsappUrl, geo } from "@/content/site";
 import { MapEmbed } from "@/components/ui/map-embed";
 import { ogImages } from "@/content/og-images";
 
@@ -157,7 +157,7 @@ export default function ContactoPage() {
             </ul>
 
             <a
-              href={mapsUrl()}
+              href={`https://www.google.com/maps/@${geo.latitude},${geo.longitude},17z`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 inline-flex items-center justify-center border border-line px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-dust transition-colors hover:border-dust"
