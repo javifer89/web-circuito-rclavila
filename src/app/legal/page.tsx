@@ -24,11 +24,11 @@ export default function LegalPage() {
 
       <Section className="py-16">
         <div className="max-w-4xl mx-auto space-y-10">
-          <div className="border rounded-lg bg-surface p-6">
+          <div className="border border-line rounded-lg bg-surface p-6">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent mb-4">
               Aviso legal
             </h3>
-            <p className="text-sm leading-relaxed text-muted/70">
+            <p className="text-sm leading-relaxed text-muted">
               En cumplimiento del artículo 10 de la Ley 34/2002 de Servicios de la Sociedad de la
               Información y Comercio Electrónico, se informa de los datos del titular de este
               sitio web.
@@ -67,11 +67,11 @@ export default function LegalPage() {
             </p>
           </div>
 
-          <div className="border rounded-lg bg-surface p-6">
+          <div className="border border-line rounded-lg bg-surface p-6">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent mb-4">
               Política de privacidad
             </h3>
-            <p className="text-sm leading-relaxed text-muted/70">
+            <p className="text-sm leading-relaxed text-muted">
               Los datos que facilitas a través de los formularios de contacto y de alta de socio se
               utilizan exclusivamente para responder a tu consulta o gestionar tu condición de
               socio del circuito RC La Vila.
@@ -109,18 +109,21 @@ export default function LegalPage() {
             </div>
           </div>
 
-          <div className="border rounded-lg bg-surface p-6">
+          <div className="border border-line rounded-lg bg-surface p-6">
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent mb-4">
               Política de cookies
             </h3>
-            <p className="text-sm leading-relaxed text-muted/70">
-              Este sitio no utiliza cookies de publicidad ni de seguimiento. Únicamente puede usar
-              cookies técnicas necesarias para el funcionamiento de la web y del reproductor de
-              mapas, si se activa.
+            <p className="text-sm leading-relaxed text-muted">
+              El mapa de Google Maps carga automáticamente al mostrar la página, usando las
+              coordenadas geográficas del circuito. Google puede recibir la dirección IP del
+              visitante y usar sus propias cookies y almacenamiento, tal como describe su
+              política de privacidad.
             </p>
             <p className="text-xs leading-relaxed text-muted/60">
-              Si en el futuro se incorporan herramientas de analítica o vídeos embebidos, se
-              solicitará consentimiento previo mediante un panel de configuración.
+              Este sitio no utiliza cookies de publicidad ni de seguimiento propio. Google
+              puede establecer sus propias cookies y almacenamiento al cargar el mapa
+              automáticamente, que siempre muestra el circuito con sus marcadores de
+              ubicación.
             </p>
           </div>
         </div>
